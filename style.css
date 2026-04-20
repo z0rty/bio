@@ -1,0 +1,187 @@
+:root {
+    /* Темная тема (по умолчанию) */
+    --bg-color: #050505;
+    --card-bg: rgba(25, 25, 25, 0.6);
+    --text-color: #ffffff;
+    --accent-color: #8b5cf6;
+    --border-color: rgba(255, 255, 255, 0.1);
+    --btn-bg: rgba(255, 255, 255, 0.05);
+}
+
+/* Светлая тема */
+.light-theme {
+    --bg-color: #f0f2f5;
+    --card-bg: rgba(255, 255, 255, 0.8);
+    --text-color: #1a1a1a;
+    --accent-color: #6366f1;
+    --border-color: rgba(0, 0, 0, 0.1);
+    --btn-bg: rgba(0, 0, 0, 0.05);
+}
+
+body {
+    margin: 0;
+    transition: background-color 0.4s ease, color 0.4s ease;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Inter', sans-serif;
+}
+
+#canvas-bg { position: fixed; top: 0; left: 0; z-index: -1; }
+
+.container { max-width: 1100px; margin: 0 auto; padding: 40px 20px; }
+
+header { display: flex; justify-content: flex-end; margin-bottom: 20px; }
+
+#theme-toggle {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    padding: 12px;
+    border-radius: 50%;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+}
+
+/* Сетка Bento */
+.bento-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: var(--card-bg);
+    backdrop-filter: blur(15px);
+    border: 1px solid var(--border-color);
+    border-radius: 28px;
+    padding: 25px;
+    transition: border-color 0.3s ease;
+}
+
+.card:hover { border-color: var(--accent-color); }
+
+.intro { grid-column: span 3; }
+.skills { grid-column: span 1; }
+.twitch { grid-column: span 2; }
+.gaming { grid-column: span 1; }
+.socials { grid-column: span 1; }
+
+/* Кнопки Faceit & Tracker */
+.gaming-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.game-btn {
+    padding: 12px;
+    text-align: center;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 14px;
+    transition: 0.3s;
+    background: var(--btn-bg);
+    color: var(--text-color);
+}
+
+.game-btn:hover { background: var(--accent-color); color: white; }
+
+/* Добавь импорт шрифта в самое начало стиля */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap');
+
+body {
+    font-family: 'Montserrat', sans-serif; /* Меняем шрифт на Montserrat */
+}
+
+/* Стили для блока Стек */
+.skills {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; /* Прижимаем контент к верху */
+    gap: 10px; /* Уменьшаем расстояние между элементами */
+}
+
+.skills h3 {
+    font-size: 1.2rem;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.skills-icons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 1.6rem;
+    margin: 5px 0 10px 0; /* Компактные отступы */
+    color: var(--accent-color);
+}
+
+.skills-icons i {
+    transition: all 0.3s ease;
+    filter: drop-shadow(0 0 0px var(--accent-color));
+}
+
+/* Эффект при наведении на иконки */
+.skills-icons i:hover {
+    transform: translateY(-3px) scale(1.1);
+    filter: drop-shadow(0 0 8px var(--accent-color));
+    color: #fff;
+}
+
+.skills p {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    opacity: 0.6;
+    margin: 0;
+    font-weight: 400;
+}
+
+.socials { grid-column: span 1; justify-content: space-between; }
+
+        .social-btns { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 12px; 
+            margin-top: auto; /* Прижимает иконки к низу, создавая отступ от заголовка */
+        }
+
+        .social-link { text-decoration: none; }
+
+        .social-icon { 
+            font-size: 1.6rem; 
+            color: var(--text-color); 
+            text-align: center; 
+            padding: 15px; 
+            background: var(--btn-bg); 
+            border-radius: 20px; 
+            transition: 0.3s; 
+            border: 1px solid var(--border-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .social-icon:hover { 
+            color: var(--accent-color); 
+            transform: translateY(-5px); 
+            border-color: var(--accent-color); 
+            background: rgba(139, 92, 246, 0.05); 
+        }
+
+.gradient-text {
+    background: linear-gradient(90deg, #8b5cf6, #ec4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Mobile */
+@media (max-width: 850px) {
+    .bento-grid { grid-template-columns: repeat(2, 1fr); }
+    .intro { grid-column: span 2; }
+}
+@media (max-width: 500px) {
+    .bento-grid { grid-template-columns: 1fr; }
+    .intro, .twitch, .gaming, .socials, .skills { grid-column: span 1; }
+}
